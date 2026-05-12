@@ -1,0 +1,1502 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clothingwell – Konveksi Terpercaya</title>
+  <meta name="description" content="Clothingwell – Konveksi seragam berkualitas tinggi. Pesan seragam sekolah, kantor, komunitas dengan harga terjangkau dan pengerjaan cepat." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── RESET & BASE ─────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ── DESIGN TOKENS ────────────────────────────── */
+    :root {
+      --yellow:       #FFD600;
+      --yellow-light: #FFF3B0;
+      --yellow-dark:  #C9A900;
+      --ink:          #1A1A1A;
+      --ink-2:        #3D3D3D;
+      --ink-3:        #7A7A7A;
+      --surface:      #FAFAF8;
+      --surface-2:    #F2F2EE;
+      --white:        #FFFFFF;
+      --border:       #E8E8E2;
+
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body:    'DM Sans', system-ui, sans-serif;
+
+      --radius-sm:  6px;
+      --radius-md:  12px;
+      --radius-lg:  24px;
+      --radius-xl:  40px;
+
+      --shadow-sm:  0 2px 8px rgba(0,0,0,.06);
+      --shadow-md:  0 8px 32px rgba(0,0,0,.10);
+      --shadow-lg:  0 20px 60px rgba(0,0,0,.13);
+
+      --transition: .3s cubic-bezier(.4,0,.2,1);
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--surface);
+      color: var(--ink);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── UTILITY ──────────────────────────────────── */
+    .container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    .section { padding: 72px 0; }
+    .section-label {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: .75rem; font-weight: 600; letter-spacing: .12em;
+      text-transform: uppercase; color: var(--ink-3);
+      margin-bottom: 12px;
+    }
+    .section-label::before {
+      content: ''; width: 24px; height: 2px; background: var(--yellow);
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+      font-weight: 900; line-height: 1.15;
+      color: var(--ink);
+    }
+    .tag {
+      display: inline-block;
+      padding: 4px 12px;
+      background: var(--yellow-light);
+      color: var(--ink-2);
+      border-radius: 100px;
+      font-size: .75rem; font-weight: 600;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 14px 28px;
+      border-radius: var(--radius-md);
+      font-family: var(--font-body);
+      font-size: .9rem; font-weight: 600;
+      cursor: pointer; border: none;
+      transition: var(--transition);
+    }
+    .btn-primary {
+      background: var(--yellow); color: var(--ink);
+      box-shadow: 0 4px 16px rgba(255,214,0,.35);
+    }
+    .btn-primary:hover { background: var(--yellow-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255,214,0,.4); }
+    .btn-outline {
+      background: transparent; color: var(--ink);
+      border: 1.5px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--yellow); background: var(--yellow-light); }
+    .btn-white {
+      background: var(--white); color: var(--ink);
+    }
+    .btn-white:hover { background: var(--yellow); }
+
+    /* ─── SCROLL REVEAL ───────────────────────────── */
+    .reveal {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── NAVBAR ──────────────────────────────────── */
+    #navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      padding: 16px 0;
+      transition: var(--transition);
+    }
+    #navbar.scrolled {
+      background: rgba(250,250,248,.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: var(--shadow-sm);
+      padding: 10px 0;
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+    }
+    .nav-logo img {
+      height: 38px; width: auto;
+      object-fit: contain;
+    }
+    .logo-placeholder {
+      display: flex; align-items: center; gap: 10px;
+    }
+    .logo-mark {
+      width: 38px; height: 38px;
+      background: var(--yellow); border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 900; font-size: 1.1rem; color: var(--ink);
+    }
+    .logo-text {
+      font-family: var(--font-display);
+      font-weight: 900; font-size: 1.25rem;
+      color: var(--ink); letter-spacing: -.02em;
+    }
+    .nav-links {
+      display: flex; align-items: center; gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: .875rem; font-weight: 500; color: var(--ink-2);
+      transition: color var(--transition);
+      position: relative;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -4px; left: 0;
+      width: 0; height: 2px; background: var(--yellow);
+      transition: width var(--transition);
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cta { display: flex; align-items: center; gap: 12px; }
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      background: none; border: none; cursor: pointer; padding: 4px;
+    }
+    .hamburger span {
+      display: block; width: 24px; height: 2px;
+      background: var(--ink); border-radius: 2px;
+      transition: var(--transition);
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile menu */
+    .mobile-menu {
+      display: none; position: fixed; inset: 0; z-index: 999;
+      background: var(--white); padding: 80px 24px 40px;
+      flex-direction: column; gap: 8px;
+      transform: translateX(100%); transition: transform .35s ease;
+    }
+    .mobile-menu.open { transform: translateX(0); }
+    .mobile-menu a {
+      display: block; padding: 14px 16px;
+      font-size: 1.1rem; font-weight: 600; color: var(--ink);
+      border-radius: var(--radius-sm);
+      transition: background var(--transition);
+    }
+    .mobile-menu a:hover { background: var(--surface-2); }
+    .mobile-menu .btn { width: 100%; margin-top: 16px; justify-content: center; }
+
+    /* ─── HERO ────────────────────────────────────── */
+    #hero {
+      min-height: 100svh;
+      display: flex; align-items: center;
+      position: relative; overflow: hidden;
+      padding-top: 80px;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background: var(--ink);
+    }
+    .hero-bg img {
+      width: 100%; height: 100%; object-fit: cover;
+      opacity: .45;
+    }
+    .hero-bg-placeholder {
+      width: 100%; height: 100%;
+      background: linear-gradient(135deg, #1A1A1A 0%, #2D2A1A 60%, #3D3300 100%);
+    }
+    /* Decorative grain */
+    .hero-bg::after {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");
+      opacity: .6;
+    }
+    .hero-content {
+      position: relative; z-index: 1;
+      color: var(--white);
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,214,0,.15); border: 1px solid rgba(255,214,0,.3);
+      color: var(--yellow); border-radius: 100px;
+      padding: 6px 16px; font-size: .8rem; font-weight: 600;
+      letter-spacing: .06em; text-transform: uppercase;
+      margin-bottom: 24px;
+      animation: fadeDown .6s ease both;
+    }
+    .hero-badge span { width: 6px; height: 6px; border-radius: 50%; background: var(--yellow); }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 8vw, 5rem);
+      font-weight: 900; line-height: 1.08;
+      color: var(--white);
+      margin-bottom: 20px;
+      animation: fadeUp .7s .1s ease both;
+    }
+    .hero-title em {
+      font-style: normal;
+      color: var(--yellow);
+      position: relative;
+    }
+    .hero-subtitle {
+      font-size: clamp(.95rem, 2vw, 1.1rem);
+      color: rgba(255,255,255,.75);
+      max-width: 520px;
+      margin-bottom: 36px;
+      animation: fadeUp .7s .2s ease both;
+      font-weight: 300; line-height: 1.7;
+    }
+    .hero-actions {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+      margin-bottom: 56px;
+      animation: fadeUp .7s .3s ease both;
+    }
+    .hero-stats {
+      display: flex; gap: 32px;
+      animation: fadeUp .7s .4s ease both;
+    }
+    .hero-stat {}
+    .hero-stat-num {
+      font-family: var(--font-display);
+      font-size: 2rem; font-weight: 900;
+      color: var(--white); line-height: 1;
+    }
+    .hero-stat-num span { color: var(--yellow); }
+    .hero-stat-label {
+      font-size: .78rem; color: rgba(255,255,255,.5);
+      text-transform: uppercase; letter-spacing: .08em;
+      margin-top: 4px;
+    }
+    /* scroll indicator */
+    .scroll-cue {
+      position: absolute; bottom: 32px; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      z-index: 2;
+      animation: bounce 2s infinite;
+    }
+    .scroll-cue span { font-size: .7rem; color: rgba(255,255,255,.4); letter-spacing: .1em; text-transform: uppercase; }
+    .scroll-cue svg { color: rgba(255,255,255,.3); }
+
+    /* ─── TICKER ──────────────────────────────────── */
+    .ticker-strip {
+      background: var(--yellow); padding: 12px 0;
+      overflow: hidden; white-space: nowrap;
+    }
+    .ticker-inner {
+      display: inline-flex; gap: 0;
+      animation: ticker 28s linear infinite;
+    }
+    .ticker-item {
+      display: inline-flex; align-items: center; gap: 14px;
+      padding: 0 28px;
+      font-size: .8rem; font-weight: 700;
+      letter-spacing: .1em; text-transform: uppercase;
+      color: var(--ink);
+    }
+    .ticker-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--ink); opacity: .4; }
+
+    /* ─── SERVICES ────────────────────────────────── */
+    #layanan { background: var(--white); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px; margin-top: 48px;
+    }
+    .service-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 32px 28px;
+      transition: var(--transition);
+      cursor: default;
+    }
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--yellow);
+    }
+    .service-icon {
+      width: 52px; height: 52px;
+      background: var(--yellow-light);
+      border-radius: var(--radius-md);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px;
+      font-size: 1.5rem;
+    }
+    .service-name {
+      font-family: var(--font-display);
+      font-size: 1.2rem; font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .service-desc { font-size: .875rem; color: var(--ink-3); line-height: 1.65; }
+    .service-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      margin-top: 16px;
+      font-size: .82rem; font-weight: 600; color: var(--ink-2);
+      transition: color var(--transition);
+    }
+    .service-link:hover { color: var(--yellow-dark); }
+    .service-link svg { transition: transform var(--transition); }
+    .service-link:hover svg { transform: translateX(4px); }
+
+    /* ─── GALLERY ─────────────────────────────────── */
+    #galeri { background: var(--surface-2); }
+    .gallery-header {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: 16px; flex-wrap: wrap; margin-bottom: 40px;
+    }
+    .gallery-filters {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px;
+    }
+    .filter-btn {
+      padding: 6px 16px; border-radius: 100px;
+      border: 1.5px solid var(--border);
+      background: var(--white); font-size: .8rem; font-weight: 600;
+      cursor: pointer; transition: var(--transition);
+      color: var(--ink-3);
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--yellow); border-color: var(--yellow); color: var(--ink);
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .gallery-item {
+      position: relative; overflow: hidden;
+      border-radius: var(--radius-md);
+      aspect-ratio: 1;
+      cursor: pointer;
+      background: var(--border);
+    }
+    .gallery-item img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform .5s ease;
+    }
+    .gallery-item:hover img { transform: scale(1.08); }
+    .gallery-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,.7) 0%, transparent 60%);
+      opacity: 0; transition: opacity var(--transition);
+      display: flex; align-items: flex-end; padding: 14px;
+    }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+    .gallery-overlay span {
+      font-size: .75rem; font-weight: 600; color: var(--white);
+    }
+    .img-placeholder {
+      width: 100%; height: 100%;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 8px;
+      background: var(--surface-2); color: var(--ink-3);
+      font-size: .75rem;
+    }
+    .img-placeholder svg { opacity: .35; }
+
+    /* Lightbox */
+    #lightbox {
+      position: fixed; inset: 0; z-index: 2000;
+      background: rgba(0,0,0,.9);
+      display: none; align-items: center; justify-content: center;
+    }
+    #lightbox.open { display: flex; }
+    #lightbox img {
+      max-width: 90vw; max-height: 85vh;
+      border-radius: var(--radius-md); object-fit: contain;
+    }
+    #lightbox-close {
+      position: absolute; top: 20px; right: 20px;
+      background: rgba(255,255,255,.1); border: none;
+      color: white; width: 44px; height: 44px;
+      border-radius: 50%; font-size: 1.25rem; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* ─── PROCESS ─────────────────────────────────── */
+    #proses { background: var(--white); }
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 8px; margin-top: 48px;
+      position: relative;
+    }
+    .process-step {
+      background: var(--surface); border-radius: var(--radius-lg);
+      padding: 28px 22px;
+      border: 1px solid var(--border);
+      transition: var(--transition);
+    }
+    .process-step:hover {
+      border-color: var(--yellow);
+      box-shadow: var(--shadow-sm);
+    }
+    .step-num {
+      font-family: var(--font-display);
+      font-size: 3rem; font-weight: 900;
+      color: var(--yellow); line-height: 1;
+      margin-bottom: 12px;
+    }
+    .step-title { font-weight: 700; font-size: 1rem; margin-bottom: 8px; }
+    .step-desc { font-size: .83rem; color: var(--ink-3); line-height: 1.6; }
+
+    /* ─── TESTIMONIALS ────────────────────────────── */
+    #testimoni { background: var(--ink); overflow: hidden; }
+    .testimonials-header .section-label { color: rgba(255,255,255,.4); }
+    .testimonials-header .section-title { color: var(--white); }
+    .testi-slider {
+      margin-top: 48px; overflow: hidden;
+      position: relative;
+    }
+    .testi-track {
+      display: flex; gap: 20px;
+      transition: transform .5s cubic-bezier(.4,0,.2,1);
+    }
+    .testi-card {
+      flex: 0 0 calc(100% - 20px);
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: var(--radius-lg); padding: 32px;
+      color: var(--white);
+    }
+    @media (min-width: 640px) {
+      .testi-card { flex: 0 0 calc(50% - 10px); }
+    }
+    @media (min-width: 900px) {
+      .testi-card { flex: 0 0 calc(33.333% - 14px); }
+    }
+    .testi-stars { display: flex; gap: 3px; margin-bottom: 16px; }
+    .testi-stars span { color: var(--yellow); font-size: 1rem; }
+    .testi-quote {
+      font-size: .9rem; color: rgba(255,255,255,.75);
+      line-height: 1.7; margin-bottom: 24px;
+    }
+    .testi-author { display: flex; align-items: center; gap: 12px; }
+    .testi-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--surface-2); overflow: hidden; flex-shrink: 0;
+    }
+    .testi-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .testi-name { font-weight: 700; font-size: .9rem; }
+    .testi-role { font-size: .78rem; color: rgba(255,255,255,.4); margin-top: 2px; }
+    .testi-controls {
+      display: flex; align-items: center; gap: 12px;
+      margin-top: 32px;
+    }
+    .testi-btn {
+      width: 44px; height: 44px;
+      border-radius: 50%; background: rgba(255,255,255,.1);
+      border: 1px solid rgba(255,255,255,.15);
+      color: white; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: var(--transition); flex-shrink: 0;
+    }
+    .testi-btn:hover { background: var(--yellow); color: var(--ink); border-color: var(--yellow); }
+    .testi-dots { display: flex; gap: 6px; }
+    .testi-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: rgba(255,255,255,.2); border: none; cursor: pointer;
+      transition: var(--transition);
+    }
+    .testi-dot.active { background: var(--yellow); width: 20px; border-radius: 3px; }
+
+    /* ─── WHY US ──────────────────────────────────── */
+    #keunggulan { background: var(--surface-2); }
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px; align-items: center;
+      margin-top: 48px;
+    }
+    .why-list { display: flex; flex-direction: column; gap: 20px; }
+    .why-item {
+      display: flex; gap: 16px; align-items: flex-start;
+      background: var(--white); border-radius: var(--radius-md);
+      padding: 20px; border: 1px solid var(--border);
+      transition: var(--transition);
+    }
+    .why-item:hover { border-color: var(--yellow); box-shadow: var(--shadow-sm); }
+    .why-icon {
+      width: 44px; height: 44px; flex-shrink: 0;
+      background: var(--yellow-light); border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+    }
+    .why-title { font-weight: 700; font-size: .95rem; margin-bottom: 4px; }
+    .why-desc { font-size: .83rem; color: var(--ink-3); line-height: 1.6; }
+    .why-visual {
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      aspect-ratio: 4/5;
+      background: var(--border);
+      position: relative;
+    }
+    .why-visual img { width: 100%; height: 100%; object-fit: cover; }
+    .why-badge-float {
+      position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%);
+      background: var(--white); border-radius: var(--radius-md);
+      padding: 16px 24px; box-shadow: var(--shadow-lg);
+      text-align: center; white-space: nowrap;
+    }
+    .why-badge-float .num {
+      font-family: var(--font-display);
+      font-size: 2rem; font-weight: 900; color: var(--ink); line-height: 1;
+    }
+    .why-badge-float .num em { color: var(--yellow-dark); font-style: normal; }
+    .why-badge-float .label { font-size: .78rem; color: var(--ink-3); margin-top: 4px; }
+
+    /* ─── CLIENTS ─────────────────────────────────── */
+    #klien { background: var(--white); }
+    .clients-strip {
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: center; gap: 32px; margin-top: 40px;
+    }
+    .client-logo {
+      height: 40px; opacity: .45;
+      filter: grayscale(1);
+      transition: var(--transition);
+      display: flex; align-items: center;
+    }
+    .client-logo:hover { opacity: .9; filter: grayscale(0); }
+    .client-logo img { height: 40px; width: auto; object-fit: contain; }
+    .client-placeholder {
+      background: var(--surface-2); border-radius: var(--radius-sm);
+      padding: 10px 20px;
+      font-size: .85rem; font-weight: 700; color: var(--ink-3);
+      letter-spacing: .06em;
+    }
+
+    /* ─── CTA / CONTACT ───────────────────────────── */
+    #kontak { background: var(--white); }
+    .cta-box {
+      background: var(--ink);
+      border-radius: var(--radius-xl);
+      padding: 60px 48px;
+      position: relative; overflow: hidden;
+      text-align: center;
+    }
+    .cta-box::before {
+      content: '';
+      position: absolute; top: -80px; left: 50%;
+      transform: translateX(-50%);
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(255,214,0,.15) 0%, transparent 70%);
+    }
+    .cta-box .section-label { color: rgba(255,255,255,.4); }
+    .cta-box .section-title { color: var(--white); max-width: 480px; margin: 0 auto 16px; }
+    .cta-box p { color: rgba(255,255,255,.6); max-width: 400px; margin: 0 auto 36px; font-size: .95rem; }
+    .cta-actions {
+      display: flex; flex-wrap: wrap; gap: 12px;
+      justify-content: center;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px; margin-top: 48px;
+    }
+    .contact-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 24px;
+      display: flex; align-items: flex-start; gap: 14px;
+      transition: var(--transition);
+    }
+    .contact-card:hover { border-color: var(--yellow); box-shadow: var(--shadow-sm); }
+    .contact-icon {
+      width: 42px; height: 42px; flex-shrink: 0;
+      background: var(--yellow-light); border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+    }
+    .contact-label { font-size: .78rem; color: var(--ink-3); margin-bottom: 4px; text-transform: uppercase; letter-spacing: .08em; }
+    .contact-value { font-weight: 600; font-size: .9rem; }
+
+    /* ─── ORDER FORM ──────────────────────────────── */
+    #pesan { background: var(--surface-2); }
+    .form-card {
+      background: var(--white); border-radius: var(--radius-xl);
+      padding: 48px; box-shadow: var(--shadow-md);
+      border: 1px solid var(--border);
+      max-width: 680px; margin: 0 auto;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-group label {
+      font-size: .8rem; font-weight: 600; color: var(--ink-2);
+      letter-spacing: .04em;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-body); font-size: .9rem;
+      background: var(--surface); color: var(--ink);
+      transition: border-color var(--transition);
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--yellow-dark);
+      background: var(--white);
+    }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .form-submit {
+      display: flex; justify-content: center; margin-top: 24px;
+    }
+    .form-submit .btn { padding: 16px 40px; font-size: 1rem; }
+
+    /* ─── FOOTER ──────────────────────────────────── */
+    footer {
+      background: var(--ink); color: rgba(255,255,255,.6);
+      padding: 56px 0 24px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px; margin-bottom: 48px;
+    }
+    .footer-brand .logo-mark { background: var(--yellow); }
+    .footer-brand .logo-text { color: var(--white); }
+    .footer-tagline {
+      font-size: .875rem; color: rgba(255,255,255,.5);
+      margin-top: 14px; line-height: 1.7; max-width: 260px;
+    }
+    .footer-social {
+      display: flex; gap: 10px; margin-top: 20px;
+    }
+    .social-btn {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(255,255,255,.1);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .9rem; color: rgba(255,255,255,.6);
+      transition: var(--transition);
+    }
+    .social-btn:hover { background: var(--yellow); color: var(--ink); }
+    .footer-col-title {
+      font-weight: 700; font-size: .85rem;
+      color: var(--white); letter-spacing: .06em;
+      text-transform: uppercase; margin-bottom: 16px;
+    }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a {
+      font-size: .85rem; color: rgba(255,255,255,.5);
+      transition: color var(--transition);
+    }
+    .footer-links a:hover { color: var(--yellow); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.08);
+      padding-top: 24px;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px;
+      font-size: .8rem; color: rgba(255,255,255,.3);
+    }
+
+    /* ─── WHATSAPP FLOAT ──────────────────────────── */
+    .wa-float {
+      position: fixed; bottom: 24px; right: 20px; z-index: 900;
+      display: flex; flex-direction: column; align-items: flex-end; gap: 10px;
+    }
+    .wa-bubble {
+      background: var(--white); border-radius: var(--radius-md);
+      padding: 10px 14px; box-shadow: var(--shadow-md);
+      font-size: .82rem; font-weight: 600; color: var(--ink);
+      display: none; white-space: nowrap;
+    }
+    .wa-float:hover .wa-bubble { display: block; }
+    .wa-btn {
+      width: 56px; height: 56px;
+      background: #25D366; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 20px rgba(37,211,102,.4);
+      color: white; font-size: 1.6rem;
+      transition: var(--transition); cursor: pointer;
+    }
+    .wa-btn:hover { transform: scale(1.1); }
+
+    /* ─── ANIMATIONS ──────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50%       { transform: translateX(-50%) translateY(6px); }
+    }
+
+    /* ─── RESPONSIVE ──────────────────────────────── */
+    @media (max-width: 1024px) {
+      .footer-grid { grid-template-columns: 2fr 1fr 1fr; }
+      .footer-grid > :last-child { display: none; }
+      .why-grid { gap: 32px; }
+    }
+    @media (max-width: 768px) {
+      .section { padding: 52px 0; }
+      .nav-links, .nav-cta .btn-outline { display: none; }
+      .hamburger { display: flex; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .why-grid { grid-template-columns: 1fr; }
+      .why-visual { aspect-ratio: 16/9; border-radius: var(--radius-lg); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .footer-brand { grid-column: 1 / -1; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-card { padding: 28px 20px; }
+      .cta-box { padding: 40px 24px; }
+      .hero-stats { gap: 20px; }
+      .process-steps { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 480px) {
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+      .hero-actions { flex-direction: column; width: 100%; }
+      .hero-actions .btn { width: 100%; justify-content: center; }
+      .process-steps { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ NAVBAR ═══════════════════════════════════════ -->
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <!-- Ganti src dengan path logo Anda: assets/logo/logo.png -->
+        <div class="logo-placeholder">
+          <div class="logo-mark">S</div>
+          <span class="logo-text">Clothingwell</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#layanan">Layanan</a></li>
+        <li><a href="#galeri">Galeri</a></li>
+        <li><a href="#proses">Proses</a></li>
+        <li><a href="#testimoni">Testimoni</a></li>
+        <li><a href="#kontak">Kontak</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a href="#pesan" class="btn btn-outline" style="padding:10px 20px;font-size:.85rem;">Pesan Sekarang</a>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#layanan" class="mobile-link">Layanan</a>
+  <a href="#galeri" class="mobile-link">Galeri</a>
+  <a href="#proses" class="mobile-link">Proses Order</a>
+  <a href="#testimoni" class="mobile-link">Testimoni</a>
+  <a href="#kontak" class="mobile-link">Kontak</a>
+  <a href="#pesan" class="btn btn-primary">Pesan Sekarang</a>
+</div>
+
+<!-- ══ HERO ══════════════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-bg">
+    <!-- Ganti src: assets/images/hero/hero-bg.jpg -->
+    <img src="assets/images/hero/hero-bg.jpg" alt="Clothingwell Workshop"
+         onerror="this.style.display='none'; this.parentElement.querySelector('.hero-bg-placeholder').style.display='block';" />
+    <div class="hero-bg-placeholder" style="display:none;"></div>
+  </div>
+
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span></span> Konveksi Terpercaya Sejak 2010
+      </div>
+      <h1 class="hero-title">
+        Seragam Berkualitas,<br>
+        Harga <em>Bersahabat</em>
+      </h1>
+      <p class="hero-subtitle">
+        Produksi seragam sekolah, kantor, komunitas, dan organisasi dengan bahan premium, jahitan rapi, dan pengiriman tepat waktu ke seluruh Indonesia.
+      </p>
+      <div class="hero-actions">
+        <a href="#pesan" class="btn btn-primary" style="padding:16px 32px;font-size:1rem;">
+          🧵 Pesan Sekarang
+        </a>
+        <a href="#galeri" class="btn btn-white" style="padding:16px 28px;font-size:1rem;">
+          Lihat Katalog
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-num">500<span>+</span></div>
+          <div class="hero-stat-label">Klien Puas</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">15<span>k+</span></div>
+          <div class="hero-stat-label">Seragam Diproduksi</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">14<span> Th</span></div>
+          <div class="hero-stat-label">Pengalaman</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-cue">
+    <span>Scroll</span>
+    <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ══ TICKER ════════════════════════════════════════ -->
+<div class="ticker-strip">
+  <div class="ticker-inner" id="ticker">
+    <!-- Items doubled for seamless loop -->
+    <div class="ticker-item"><span>Seragam Sekolah</span><div class="ticker-dot"></div></div>
+    <div class="ticker-item"><span>Seragam Kantor</span><div class="ticker-dot"></div></div>
+    <div class="ticker-item"><span>Baju Olahraga</span><div class="ticker-dot"></div></div>
+    <div class="ticker-item"><span>Kaos Komunitas</span><div class="ticker-dot"></div></div>
+    <div class="ticker-item"><span>Seragam Satpam</span><div class="ticker-dot"></div></div>
+    <div class="ticker-item"><span>Almamater</span><div class="ticker-dot"></div></div>
+    <div class="ticker-item"><span>Jaket Organisasi</span><div class="ticker-dot"></div></div>
+    <div class="ticker-item"><span>Kemeja PDH</span><div class="ticker-dot"></div></div>
+    <div class="ticker-item"><span>Seragam Sekolah</span><div class="ticker-dot"></div></div>
+    <div class="ticker-item"><span>Seragam Kantor</span><div class="ticker-dot"></div></div>
+    <div class="ticker-item"><span>Baju Olahraga</span><div class="ticker-dot"></div></div>
+    <div class="ticker-item"><span>Kaos Komunitas</span><div class="ticker-dot"></div></div>
+    <div class="ticker-item"><span>Seragam Satpam</span><div class="ticker-dot"></div></div>
+    <div class="ticker-item"><span>Almamater</span><div class="ticker-dot"></div></div>
+    <div class="ticker-item"><span>Jaket Organisasi</span><div class="ticker-dot"></div></div>
+    <div class="ticker-item"><span>Kemeja PDH</span><div class="ticker-dot"></div></div>
+  </div>
+</div>
+
+<!-- ══ LAYANAN ════════════════════════════════════════ -->
+<section class="section" id="layanan">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Produk & Layanan</div>
+      <h2 class="section-title">Kami Bisa Produksi<br>Apa yang Anda Butuhkan</h2>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal" style="transition-delay:.05s">
+        <div class="service-icon">🏫</div>
+        <div class="service-name">Seragam Sekolah</div>
+        <p class="service-desc">SD, SMP, SMA hingga perguruan tinggi. Berbagai pilihan bahan dan warna sesuai kebutuhan institusi pendidikan.</p>
+        <a href="#pesan" class="service-link">Pesan <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="service-card reveal" style="transition-delay:.1s">
+        <div class="service-icon">🏢</div>
+        <div class="service-name">Seragam Kantor</div>
+        <p class="service-desc">Kemeja PDH, batik korporat, seragam OB dan satpam. Tampil profesional dengan identitas perusahaan yang kuat.</p>
+        <a href="#pesan" class="service-link">Pesan <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="service-card reveal" style="transition-delay:.15s">
+        <div class="service-icon">⚽</div>
+        <div class="service-name">Baju Olahraga & Jersey</div>
+        <p class="service-desc">Jersey tim, baju senam, kaos training. Bahan breathable dan nyaman dipakai beraktivitas tinggi.</p>
+        <a href="#pesan" class="service-link">Pesan <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="service-card reveal" style="transition-delay:.2s">
+        <div class="service-icon">🧥</div>
+        <div class="service-name">Jaket & Almamater</div>
+        <p class="service-desc">Jaket organisasi, almamater kampus, jaket komunitas. Custom bordir dan sablon sesuai desain Anda.</p>
+        <a href="#pesan" class="service-link">Pesan <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="service-card reveal" style="transition-delay:.25s">
+        <div class="service-icon">👕</div>
+        <div class="service-name">Kaos & Polo Shirt</div>
+        <p class="service-desc">Sablon DTF, screen printing, bordir komputer. Cocok untuk event, promosi, atau merchandise komunitas.</p>
+        <a href="#pesan" class="service-link">Pesan <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="service-card reveal" style="transition-delay:.3s">
+        <div class="service-icon">✂️</div>
+        <div class="service-name">Custom Order</div>
+        <p class="service-desc">Punya desain sendiri? Kami siap mewujudkannya. Konsultasi gratis, produksi sesuai spesifikasi Anda.</p>
+        <a href="#pesan" class="service-link">Pesan <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ GALERI ═════════════════════════════════════════ -->
+<section class="section" id="galeri">
+  <div class="container">
+    <div class="gallery-header reveal">
+      <div>
+        <div class="section-label">Portfolio Produksi</div>
+        <h2 class="section-title">Hasil Karya Terbaik<br>Kami</h2>
+      </div>
+      <div>
+        <div class="gallery-filters">
+          <button class="filter-btn active" data-filter="all">Semua</button>
+          <button class="filter-btn" data-filter="sekolah">Sekolah</button>
+          <button class="filter-btn" data-filter="kantor">Kantor</button>
+          <button class="filter-btn" data-filter="olahraga">Olahraga</button>
+          <button class="filter-btn" data-filter="custom">Custom</button>
+        </div>
+      </div>
+    </div>
+    <div class="gallery-grid reveal">
+      <!-- Ganti src dengan path foto galeri Anda -->
+      <div class="gallery-item" data-cat="sekolah" onclick="openLightbox(this)">
+        <img src="assets/images/gallery/01.jpg" alt="Seragam Sekolah" onerror="this.parentNode.innerHTML=placeholderHtml('🏫','Seragam Sekolah')">
+        <div class="gallery-overlay"><span>Seragam Sekolah</span></div>
+      </div>
+      <div class="gallery-item" data-cat="kantor" onclick="openLightbox(this)">
+        <img src="assets/images/gallery/02.jpg" alt="Seragam Kantor" onerror="this.parentNode.innerHTML=placeholderHtml('🏢','Seragam Kantor')">
+        <div class="gallery-overlay"><span>Seragam Kantor</span></div>
+      </div>
+      <div class="gallery-item" data-cat="olahraga" onclick="openLightbox(this)">
+        <img src="assets/images/gallery/03.jpg" alt="Jersey Olahraga" onerror="this.parentNode.innerHTML=placeholderHtml('⚽','Jersey Olahraga')">
+        <div class="gallery-overlay"><span>Jersey Olahraga</span></div>
+      </div>
+      <div class="gallery-item" data-cat="custom" onclick="openLightbox(this)">
+        <img src="assets/images/gallery/04.jpg" alt="Kaos Custom" onerror="this.parentNode.innerHTML=placeholderHtml('👕','Kaos Custom')">
+        <div class="gallery-overlay"><span>Kaos Custom</span></div>
+      </div>
+      <div class="gallery-item" data-cat="sekolah" onclick="openLightbox(this)">
+        <img src="assets/images/gallery/05.jpg" alt="Seragam SMA" onerror="this.parentNode.innerHTML=placeholderHtml('🎓','Seragam SMA')">
+        <div class="gallery-overlay"><span>Seragam SMA</span></div>
+      </div>
+      <div class="gallery-item" data-cat="kantor" onclick="openLightbox(this)">
+        <img src="assets/images/gallery/06.jpg" alt="Kemeja PDH" onerror="this.parentNode.innerHTML=placeholderHtml('👔','Kemeja PDH')">
+        <div class="gallery-overlay"><span>Kemeja PDH</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div id="lightbox">
+  <button id="lightbox-close" onclick="closeLightbox()">✕</button>
+  <img id="lightbox-img" src="" alt="Preview" />
+</div>
+
+<!-- ══ PROSES ══════════════════════════════════════════ -->
+<section class="section" id="proses">
+  <div class="container">
+    <div style="text-align:center;" class="reveal">
+      <div class="section-label">Cara Kerja</div>
+      <h2 class="section-title">4 Langkah Mudah<br>Pesan Seragam</h2>
+      <p style="color:var(--ink-3);margin-top:12px;font-size:.95rem;">Proses simpel, transparan, dan terjamin kualitasnya</p>
+    </div>
+    <div class="process-steps">
+      <div class="process-step reveal" style="transition-delay:.05s">
+        <div class="step-num">01</div>
+        <div class="step-title">Konsultasi & Diskusi</div>
+        <p class="step-desc">Hubungi kami via WhatsApp atau datang langsung. Ceritakan kebutuhan, jumlah, dan desain yang diinginkan.</p>
+      </div>
+      <div class="process-step reveal" style="transition-delay:.1s">
+        <div class="step-num">02</div>
+        <div class="step-title">Desain & Penawaran</div>
+        <p class="step-desc">Tim kami membuat mockup desain dan memberikan penawaran harga terbaik. Revisi hingga puas.</p>
+      </div>
+      <div class="process-step reveal" style="transition-delay:.15s">
+        <div class="step-num">03</div>
+        <div class="step-title">Produksi</div>
+        <p class="step-desc">Setelah deal dan DP masuk, produksi dimulai. Anda bisa pantau progress pengerjaan kapan saja.</p>
+      </div>
+      <div class="process-step reveal" style="transition-delay:.2s">
+        <div class="step-num">04</div>
+        <div class="step-title">Pengiriman</div>
+        <p class="step-desc">Seragam siap dikemas dan dikirim ke seluruh Indonesia. Bisa juga ambil langsung di workshop kami.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TESTIMONI ═══════════════════════════════════════ -->
+<section class="section" id="testimoni" style="background:var(--ink);">
+  <div class="container">
+    <div class="testimonials-header reveal">
+      <div class="section-label">Kata Pelanggan</div>
+      <h2 class="section-title" style="color:var(--white);">Dipercaya Ratusan<br>Pelanggan</h2>
+    </div>
+    <div class="testi-slider reveal">
+      <div class="testi-track" id="testiTrack">
+        <div class="testi-card">
+          <div class="testi-stars">⭐⭐⭐⭐⭐</div>
+          <p class="testi-quote">"Sudah 3 tahun berlangganan untuk seragam karyawan. Kualitas jahitan sangat rapi, bahan nyaman dipakai seharian, dan selalu tepat waktu. Highly recommended!"</p>
+          <div class="testi-author">
+            <div class="testi-avatar">
+              <img src="assets/images/testimonials/cust-1.jpg" alt="Budi" onerror="this.outerHTML='<div style=\'width:100%;height:100%;background:var(--yellow-light);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--ink)\'>B</div>'">
+            </div>
+            <div>
+              <div class="testi-name">Budi Santoso</div>
+              <div class="testi-role">HRD Manager, PT Maju Bersama</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">⭐⭐⭐⭐⭐</div>
+          <p class="testi-quote">"Pesan seragam olahraga untuk 200 siswa, hasilnya memuaskan sekali. Warnanya cerah, jahitannya kuat. Tim Clothingwell sangat responsif dan profesional."</p>
+          <div class="testi-author">
+            <div class="testi-avatar">
+              <img src="assets/images/testimonials/cust-2.jpg" alt="Sari" onerror="this.outerHTML='<div style=\'width:100%;height:100%;background:var(--yellow-light);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--ink)\'>S</div>'">
+            </div>
+            <div>
+              <div class="testi-name">Sari Dewi</div>
+              <div class="testi-role">Kepala Sekolah, SDN Harapan</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">⭐⭐⭐⭐⭐</div>
+          <p class="testi-quote">"Awalnya ragu pesan online, tapi hasilnya melebihi ekspektasi! Kaos komunitas kami terlihat sangat profesional. Pasti repeat order!"</p>
+          <div class="testi-author">
+            <div class="testi-avatar">
+              <img src="assets/images/testimonials/cust-3.jpg" alt="Agus" onerror="this.outerHTML='<div style=\'width:100%;height:100%;background:var(--yellow-light);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--ink)\'>A</div>'">
+            </div>
+            <div>
+              <div class="testi-name">Agus Permana</div>
+              <div class="testi-role">Ketua Komunitas Sepeda Nusantara</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">⭐⭐⭐⭐⭐</div>
+          <p class="testi-quote">"Seragam PDH untuk instansi kami sangat memuaskan. Bordir namanya rapi dan detail. Harga bersaing dengan kualitas premium."</p>
+          <div class="testi-author">
+            <div class="testi-avatar">
+              <img src="assets/images/testimonials/cust-1.jpg" alt="Rina" onerror="this.outerHTML='<div style=\'width:100%;height:100%;background:var(--yellow-light);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--ink)\'>R</div>'">
+            </div>
+            <div>
+              <div class="testi-name">Rina Marlina</div>
+              <div class="testi-role">Bendahara Desa Sukamaju</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-controls reveal">
+      <button class="testi-btn" id="testiPrev" aria-label="Sebelumnya">
+        <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+      </button>
+      <div class="testi-dots" id="testiDots"></div>
+      <button class="testi-btn" id="testiNext" aria-label="Selanjutnya">
+        <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ══ KEUNGGULAN ══════════════════════════════════════ -->
+<section class="section" id="keunggulan">
+  <div class="container">
+    <div class="why-grid">
+      <div>
+        <div class="reveal">
+          <div class="section-label">Mengapa Clothingwell?</div>
+          <h2 class="section-title">Kualitas Tanpa<br>Kompromi</h2>
+          <p style="color:var(--ink-3);margin-top:12px;margin-bottom:32px;font-size:.9rem;line-height:1.7;">Kami berkomitmen memberikan produk terbaik dengan layanan yang memuaskan di setiap pesanan.</p>
+        </div>
+        <div class="why-list">
+          <div class="why-item reveal" style="transition-delay:.05s">
+            <div class="why-icon">⚡</div>
+            <div>
+              <div class="why-title">Pengerjaan Cepat</div>
+              <p class="why-desc">Garansi selesai tepat waktu. Untuk order mendadak pun kami siap dengan jalur produksi prioritas.</p>
+            </div>
+          </div>
+          <div class="why-item reveal" style="transition-delay:.1s">
+            <div class="why-icon">🧵</div>
+            <div>
+              <div class="why-title">Bahan Premium</div>
+              <p class="why-desc">Menggunakan kain pilihan – polyester, katun combed, drill, dan berbagai pilihan bahan berkualitas tinggi.</p>
+            </div>
+          </div>
+          <div class="why-item reveal" style="transition-delay:.15s">
+            <div class="why-icon">💰</div>
+            <div>
+              <div class="why-title">Harga Kompetitif</div>
+              <p class="why-desc">Langsung dari produsen tanpa perantara. Harga terjangkau dengan kualitas yang tidak mengecewakan.</p>
+            </div>
+          </div>
+          <div class="why-item reveal" style="transition-delay:.2s">
+            <div class="why-icon">🚚</div>
+            <div>
+              <div class="why-title">Pengiriman Seluruh Indonesia</div>
+              <p class="why-desc">Kami melayani pengiriman ke seluruh penjuru Indonesia dengan packaging yang aman dan terpercaya.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="why-visual reveal" style="transition-delay:.1s">
+        <!-- Ganti src: assets/images/team/team-1.jpg -->
+        <img src="assets/images/team/team-1.jpg" alt="Workshop Clothingwell"
+             onerror="this.style.background='var(--surface-2)'; this.style.display='flex'; this.outerHTML='<div style=\'width:100%;height:100%;background:linear-gradient(135deg,#F2F2EE,#E8E8E2);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px\'><div style=\'font-size:4rem\'>🏭</div><div style=\'font-size:.85rem;color:var(--ink-3);font-weight:600\'>Foto Workshop</div><div style=\'font-size:.75rem;color:var(--ink-3)\'>assets/images/team/team-1.jpg</div></div>'" />
+        <div class="why-badge-float">
+          <div class="num">14<em>+</em></div>
+          <div class="label">Tahun Berpengalaman</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ KLIEN ═══════════════════════════════════════════ -->
+<section class="section" id="klien" style="padding:48px 0;">
+  <div class="container">
+    <div style="text-align:center;" class="reveal">
+      <div class="section-label" style="justify-content:center;">Dipercaya Oleh</div>
+      <h2 class="section-title" style="font-size:1.6rem;">Ratusan Sekolah, Instansi & Perusahaan</h2>
+    </div>
+    <div class="clients-strip reveal">
+      <!-- Ganti dengan logo klien nyata Anda di assets/images/clients/ -->
+      <div class="client-logo"><div class="client-placeholder">Sekolah A</div></div>
+      <div class="client-logo"><div class="client-placeholder">PT. Maju Jaya</div></div>
+      <div class="client-logo"><div class="client-placeholder">Dinas XYZ</div></div>
+      <div class="client-logo"><div class="client-placeholder">Club Bola B</div></div>
+      <div class="client-logo"><div class="client-placeholder">Yayasan C</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FORM ORDER ══════════════════════════════════════ -->
+<section class="section" id="pesan">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:40px;" class="reveal">
+      <div class="section-label" style="justify-content:center;">Mulai Pesan</div>
+      <h2 class="section-title">Dapatkan Penawaran<br>Terbaik Hari Ini</h2>
+      <p style="color:var(--ink-3);margin-top:12px;font-size:.9rem;">Isi form di bawah dan kami akan menghubungi Anda dalam 1×24 jam</p>
+    </div>
+    <div class="form-card reveal">
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="nama">Nama Lengkap *</label>
+          <input type="text" id="nama" placeholder="Budi Santoso" required />
+        </div>
+        <div class="form-group">
+          <label for="hp">Nomor WhatsApp *</label>
+          <input type="tel" id="hp" placeholder="08xxxxxxxxxx" required />
+        </div>
+        <div class="form-group">
+          <label for="instansi">Nama Instansi / Organisasi</label>
+          <input type="text" id="instansi" placeholder="SMA Negeri 1 / PT. ABC" />
+        </div>
+        <div class="form-group">
+          <label for="jenis">Jenis Seragam *</label>
+          <select id="jenis">
+            <option value="">-- Pilih Jenis --</option>
+            <option>Seragam Sekolah</option>
+            <option>Seragam Kantor / PDH</option>
+            <option>Baju Olahraga / Jersey</option>
+            <option>Jaket / Almamater</option>
+            <option>Kaos / Polo Shirt</option>
+            <option>Custom / Lainnya</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="jumlah">Estimasi Jumlah (pcs) *</label>
+          <input type="number" id="jumlah" placeholder="50" min="1" />
+        </div>
+        <div class="form-group">
+          <label for="deadline">Target Selesai</label>
+          <input type="date" id="deadline" />
+        </div>
+        <div class="form-group full">
+          <label for="keterangan">Keterangan Tambahan</label>
+          <textarea id="keterangan" placeholder="Deskripsikan warna, bahan, atau detail lain yang Anda inginkan..."></textarea>
+        </div>
+      </div>
+      <div class="form-submit">
+        <button class="btn btn-primary" onclick="submitForm()" style="padding:16px 48px;font-size:1rem;">
+          🧵 Kirim Permintaan
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ KONTAK ══════════════════════════════════════════ -->
+<section class="section" id="kontak" style="padding:0 0 72px;">
+  <div class="container">
+    <div class="cta-box reveal">
+      <div class="section-label" style="justify-content:center;">Hubungi Kami</div>
+      <h2 class="section-title">Siap Membantu<br>Kebutuhan Anda</h2>
+      <p>Tim kami siap melayani konsultasi gratis untuk membantu Anda menemukan solusi seragam terbaik.</p>
+      <div class="cta-actions">
+        <!-- Ganti nomor WhatsApp: 628xxxxxxxxxx -->
+        <a href="https://wa.me/628123456789?text=Halo%20Clothingwell%2C%20saya%20ingin%20konsultasi%20pembuatan%20seragam"
+           target="_blank" class="btn btn-primary" style="padding:16px 32px;font-size:1rem;">
+          💬 Chat WhatsApp
+        </a>
+        <a href="tel:+628123456789" class="btn btn-white" style="padding:16px 28px;font-size:1rem;">
+          📞 Telepon
+        </a>
+      </div>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card reveal">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-label">Alamat Workshop</div>
+          <!-- Ganti dengan alamat Anda -->
+          <div class="contact-value">Jl. Konveksi No. 12, Kota Anda, Jawa Tengah</div>
+        </div>
+      </div>
+      <div class="contact-card reveal" style="transition-delay:.05s">
+        <div class="contact-icon">📱</div>
+        <div>
+          <div class="contact-label">WhatsApp / Telepon</div>
+          <!-- Ganti nomor Anda -->
+          <div class="contact-value">0812-3456-7890</div>
+        </div>
+      </div>
+      <div class="contact-card reveal" style="transition-delay:.1s">
+        <div class="contact-icon">📧</div>
+        <div>
+          <div class="contact-label">Email</div>
+          <!-- Ganti email Anda -->
+          <div class="contact-value">order@Clothingwell.id</div>
+        </div>
+      </div>
+      <div class="contact-card reveal" style="transition-delay:.15s">
+        <div class="contact-icon">🕐</div>
+        <div>
+          <div class="contact-label">Jam Operasional</div>
+          <div class="contact-value">Sen–Sab: 08.00 – 17.00 WIB</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══════════════════════════════════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo-placeholder">
+          <div class="logo-mark">S</div>
+          <span class="logo-text">Clothingwell</span>
+        </div>
+        <p class="footer-tagline">Konveksi terpercaya dengan pengalaman 14 tahun melayani sekolah, instansi, dan perusahaan di seluruh Indonesia.</p>
+        <div class="footer-social">
+          <!-- Ganti href dengan link sosmed Anda -->
+          <a href="#" class="social-btn" aria-label="Instagram">📸</a>
+          <a href="#" class="social-btn" aria-label="Facebook">📘</a>
+          <a href="#" class="social-btn" aria-label="TikTok">🎵</a>
+          <a href="#" class="social-btn" aria-label="WhatsApp">💬</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Layanan</div>
+        <ul class="footer-links">
+          <li><a href="#layanan">Seragam Sekolah</a></li>
+          <li><a href="#layanan">Seragam Kantor</a></li>
+          <li><a href="#layanan">Baju Olahraga</a></li>
+          <li><a href="#layanan">Jaket & Almamater</a></li>
+          <li><a href="#layanan">Custom Order</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Informasi</div>
+        <ul class="footer-links">
+          <li><a href="#proses">Cara Pesan</a></li>
+          <li><a href="#galeri">Galeri Produk</a></li>
+          <li><a href="#testimoni">Testimoni</a></li>
+          <li><a href="#kontak">Hubungi Kami</a></li>
+          <li><a href="#pesan">Minta Penawaran</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Kontak</div>
+        <ul class="footer-links">
+          <li><a href="#">0812-3456-7890</a></li>
+          <li><a href="#">order@Clothingwell.id</a></li>
+          <li><a href="#">Jl. Konveksi No. 12</a></li>
+          <li><a href="#">Kota Anda, 57000</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Clothingwell. Semua hak dilindungi.</span>
+      <span>Made with ❤️ in Indonesia</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ══ WA FLOAT BUTTON ════════════════════════════════ -->
+<div class="wa-float">
+  <div class="wa-bubble">💬 Chat langsung sekarang!</div>
+  <!-- Ganti nomor WhatsApp -->
+  <a href="https://wa.me/628123456789?text=Halo%20Clothingwell%2C%20saya%20ingin%20pesan%20seragam"
+     target="_blank" class="wa-btn" aria-label="WhatsApp">
+    <svg width="28" height="28" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+  </a>
+</div>
+
+<script>
+  // ── NAVBAR SCROLL ──────────────────────────────────
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+  }, { passive: true });
+
+  // ── HAMBURGER / MOBILE MENU ────────────────────────
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.style.display = mobileMenu.style.display === 'flex' ? 'none' : 'flex';
+    setTimeout(() => mobileMenu.classList.toggle('open'), 10);
+  });
+  document.querySelectorAll('.mobile-link, .mobile-menu .btn').forEach(el => {
+    el.addEventListener('click', () => {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+      setTimeout(() => mobileMenu.style.display = 'none', 350);
+    });
+  });
+
+  // ── SCROLL REVEAL ──────────────────────────────────
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  // ── GALLERY FILTER ─────────────────────────────────
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      document.querySelectorAll('.gallery-item').forEach(item => {
+        if (filter === 'all' || item.dataset.cat === filter) {
+          item.style.display = 'block';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    });
+  });
+
+  // ── GALLERY LIGHTBOX ───────────────────────────────
+  function placeholderHtml(icon, label) {
+    return `<div class="img-placeholder"><div style="font-size:2.5rem">${icon}</div><span>${label}</span><span style="font-size:.65rem;opacity:.6">Ganti foto di assets/images/gallery/</span></div>`;
+  }
+  function openLightbox(el) {
+    const img = el.querySelector('img');
+    if (!img) return;
+    const lb = document.getElementById('lightbox');
+    document.getElementById('lightbox-img').src = img.src;
+    lb.classList.add('open');
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+  }
+  document.getElementById('lightbox').addEventListener('click', (e) => {
+    if (e.target.id === 'lightbox') closeLightbox();
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+  // ── TESTIMONIAL SLIDER ─────────────────────────────
+  const track = document.getElementById('testiTrack');
+  const dotsContainer = document.getElementById('testiDots');
+  let currentSlide = 0;
+  let cardWidth = 0;
+  let visibleCount = 1;
+  const cards = track.querySelectorAll('.testi-card');
+  const total = cards.length;
+
+  function getVisible() {
+    if (window.innerWidth >= 900) return 3;
+    if (window.innerWidth >= 640) return 2;
+    return 1;
+  }
+  function buildDots() {
+    dotsContainer.innerHTML = '';
+    const count = total - getVisible() + 1;
+    for (let i = 0; i < count; i++) {
+      const d = document.createElement('button');
+      d.className = 'testi-dot' + (i === currentSlide ? ' active' : '');
+      d.addEventListener('click', () => goTo(i));
+      dotsContainer.appendChild(d);
+    }
+  }
+  function goTo(idx) {
+    visibleCount = getVisible();
+    const maxIdx = total - visibleCount;
+    currentSlide = Math.max(0, Math.min(idx, maxIdx));
+    const gap = 20;
+    cardWidth = cards[0].offsetWidth + gap;
+    track.style.transform = `translateX(-${currentSlide * cardWidth}px)`;
+    document.querySelectorAll('.testi-dot').forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+  }
+  document.getElementById('testiPrev').addEventListener('click', () => goTo(currentSlide - 1));
+  document.getElementById('testiNext').addEventListener('click', () => goTo(currentSlide + 1));
+
+  // Auto-play
+  let autoPlay = setInterval(() => goTo(currentSlide + 1 > total - getVisible() ? 0 : currentSlide + 1), 4500);
+  track.addEventListener('touchstart', () => clearInterval(autoPlay), { passive: true });
+
+  // Touch swipe
+  let touchStartX = 0;
+  track.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+  track.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(dx) > 40) goTo(dx < 0 ? currentSlide + 1 : currentSlide - 1);
+  });
+
+  window.addEventListener('resize', () => { buildDots(); goTo(currentSlide); });
+  buildDots();
+  setTimeout(() => goTo(0), 100);
+
+  // ── ORDER FORM ─────────────────────────────────────
+  function submitForm() {
+    const nama    = document.getElementById('nama').value.trim();
+    const hp      = document.getElementById('hp').value.trim();
+    const instansi= document.getElementById('instansi').value.trim();
+    const jenis   = document.getElementById('jenis').value;
+    const jumlah  = document.getElementById('jumlah').value;
+    const deadline= document.getElementById('deadline').value;
+    const ket     = document.getElementById('keterangan').value.trim();
+
+    if (!nama || !hp || !jenis) {
+      alert('Mohon isi nama, nomor WhatsApp, dan jenis seragam.');
+      return;
+    }
+    const msg = `*Permintaan Order - Clothingwell*\n\n` +
+      `Nama: ${nama}\n` +
+      `No. HP: ${hp}\n` +
+      (instansi ? `Instansi: ${instansi}\n` : '') +
+      `Jenis: ${jenis}\n` +
+      (jumlah ? `Jumlah: ${jumlah} pcs\n` : '') +
+      (deadline ? `Target Selesai: ${deadline}\n` : '') +
+      (ket ? `\nKeterangan:\n${ket}` : '');
+
+    // Ganti dengan nomor WhatsApp Anda
+    const waNum = '628123456789';
+    window.open(`https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`, '_blank');
+  }
+</script>
+</body>
+</html>
