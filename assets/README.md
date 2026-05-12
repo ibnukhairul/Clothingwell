@@ -48,7 +48,7 @@ seragaman/
 
 ## ✏️ Cara Kustomisasi di index.html
 
-Cari komentar `<!-- Ganti ... -->` di dalam `index.html` untuk menemukan bagian yang perlu diubah:
+Cari komentar `<!-- Ganti ... -->` di dalam `index.html` untuk menemukan bagian yang perlu diubah:[[]]
 
 | Yang Diubah | Cara Ubah |
 |---|---|
